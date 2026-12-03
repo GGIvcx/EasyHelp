@@ -25,7 +25,7 @@ Default system java is 21 and cannot compile against paper-api 26.3, so always s
 - Permissions: `easysystems.<short>.<action>` (here `easysystems.help.use`, plus `easysystems.help.*` with children). Declare all in plugin.yml with German description and default.
 - Config keys lowercase kebab-case, German comments; `prefix` key at top.
 - plugin.yml: 2-space indent, order name, version (`'${project.version}'`), main, api-version '26.3', author, description, prefix, commands, permissions.
-- Part of the EasySystems suite (siblings: EasyBans, EasyTeams, EasyHelp, EasyDeathCount, EasyUtils, EasyVanish) – keep all plugins consistent.
+- Part of the EasySystems suite (siblings: EasyBans, EasyTeams, EasyHelp, EasyDeathCount, EasyTweaks, EasyVanish) – keep all plugins consistent.
 
 ## Design language
 
@@ -87,14 +87,14 @@ Author: Ivcx. Target: Paper API 26.3 (paper-api 26.3.build.237-stable), Adventur
 
 ### 5. plugin.yml
 - 2 Spaces Einrückung, Reihenfolge: name, version, main, api-version, author, description, prefix, website (falls vorhanden), depend/softdepend, commands, permissions.
-- `name` = Ordnername (EasyBans, EasyTeams, EasyHelp, EasyDeathCount, EasyUtils, Vanish).
+- `name` = Ordnername (EasyBans, EasyTeams, EasyHelp, EasyDeathCount, EasyTweaks, Vanish).
 - `version: '${project.version}'` mit Maven resource filtering (falls nicht vorhanden: einrichten).
 - `api-version: '26.3'`, `author: Ivcx`, `description:` deutscher Satz, `prefix:` = name.
 - Commands: deutsche `description`, `usage` in der Form `/<command> <argument>`.
 - Alle Permissions in plugin.yml deklarieren, mit deutscher description und default.
 
 ### 6. Permissions
-- Schema: `easysystems.<plugin>.<aktion>` lowercase, plugin = bans | teams | help | deathcount | utils | vanish.
+- Schema: `easysystems.<plugin>.<aktion>` lowercase, plugin = bans | teams | help | deathcount | tweaks | vanish.
 - Pro Plugin zusätzlich `easysystems.<plugin>.*` mit children.
 
 ### 7. Konfigurierbarer Präfix
@@ -105,4 +105,4 @@ Author: Ivcx. Target: Paper API 26.3 (paper-api 26.3.build.237-stable), Adventur
 - Config-Keys generell: lowercase kebab-case auf oberster Ebene, deutsche Kommentare.
 
 ### 8. Plugin-Liste
-EasyBans, EasyTeams, EasyHelp, EasyDeathCount, EasyUtils, EasyVanish (vorher "Vanish"). Permission-Kürzel: bans, teams, help, deathcount, utils, vanish.
+EasyBans, EasyTeams, EasyHelp, EasyDeathCount, EasyTweaks, EasyVanish (vorher "Vanish"). Permission-Kürzel: bans, teams, help, deathcount, tweaks, vanish.
