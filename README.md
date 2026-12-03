@@ -1,75 +1,72 @@
 # EasyHelp
 
-Zeigt eine frei konfigurierbare Hilfe-Seite über `/help` an.
+> Frei konfigurierbare Hilfe-Seite für `/help`.
 
-Teil der **EasySystems**-Pluginreihe von Ivcx.
+![Paper](https://img.shields.io/badge/Paper-26.3-blue) ![Java](https://img.shields.io/badge/Java-25-orange)
+
+Ersetzt den eingebauten `/help`-Befehl durch eine eigene Hilfe, deren Kopfzeile, Einträge und Fußzeile vollständig in der Config gestaltet werden.
 
 ## Features
 
-- Ersetzt den eingebauten `/help`-Befehl durch eine eigene, vollständig konfigurierbare Hilfe
-- Kopfzeile, Einträge und Fußzeile frei gestaltbar (MiniMessage)
+- Eigene `/help`-Seite mit Kopfzeile, Einträgen und Fußzeile (MiniMessage)
 - Alte `&`-Farbcodes in bestehenden Configs funktionieren zeilenweise weiter
-- Setzt `plugins`-, `version`- und `help`-Befehle der Server-Software auf OP-only
+- Setzt die Standard-Berechtigungen für `plugins`, `version` und `help` der Server-Software auf OP-only
+- Standard-Config mit Einträgen zu EasyTeams (`/team`, `/tc`) und ImageFrame
 - Übernimmt die Config automatisch aus dem alten Ordner `plugins/CustomHelp`
 
-## Voraussetzungen
+## Befehle
 
-- Paper 26.3
-- Java 25
-- Keine weiteren Plugins nötig (LuckPerms o. Ä. nur zur Rechtevergabe empfohlen)
+| Befehl | Beschreibung | Permission |
+|--------|--------------|------------|
+| `/help` (Aliase `/hilfe`, `/h`) | Zeigt die Hilfe an | `easysystems.help.use` |
+
+## Berechtigungen
+
+| Permission | Standard | Beschreibung |
+|------------|----------|--------------|
+| `easysystems.help.*` | op | Alle EasyHelp-Berechtigungen |
+| `easysystems.help.use` | true | Hilfe anzeigen |
+
+## Konfiguration
+
+`plugins/EasyHelp/config.yml` (gekürzt, die Standard-Config enthält mehr Einträge):
+
+```yaml
+prefix: '<gold>EasyHelp</gold> <dark_gray>┃</dark_gray> '
+header: '<dark_gray><st>        </st></dark_gray> <gold>Server-Hilfe</gold> <dark_gray><st>        </st></dark_gray>'
+entries:
+  - '<gold>Teams</gold>'
+  - '<dark_gray>»</dark_gray> <yellow>/team</yellow> <dark_gray>(</dark_gray><yellow>/status</yellow><dark_gray>)</dark_gray> <dark_gray>-</dark_gray> <gray>Öffne das Team-Menü (alles Weitere läuft per Klick)'
+  - '<dark_gray>»</dark_gray> <yellow>/tc</yellow> <dark_gray>[</dark_gray><yellow>Nachricht</yellow><dark_gray>]</dark_gray> <dark_gray>-</dark_gray> <gray>Team-Chat'
+footer: '<dark_gray><st>                              </st></dark_gray>'
+```
+
+| Key | Beschreibung |
+|-----|--------------|
+| `prefix` | Präfix für Fehlermeldungen im Chat |
+| `header` | Kopfzeile (leer = keine) |
+| `entries` | Hilfezeilen, ein Listeneintrag pro Zeile. Ist die Liste leer, erscheint eine Fehlermeldung. |
+| `footer` | Fußzeile (leer = keine) |
+
+Alle Texte nutzen das [MiniMessage-Format](https://docs.advntr.dev/minimessage/format.html). Zeilen mit alten `&`-Codes (z. B. `&a`) werden weiterhin im Legacy-Format gelesen. Ein `<` im Text muss als `\<` geschrieben werden.
 
 ## Installation
 
 1. `EasyHelp-1.0.jar` in den Ordner `plugins/` legen.
 2. Server neu starten.
 
-Existiert noch `plugins/CustomHelp/config.yml` und noch keine `plugins/EasyHelp/config.yml`, wird sie beim ersten Start automatisch übernommen.
+Keine weiteren Plugins nötig (LuckPerms o. Ä. nur zur Rechtevergabe empfohlen). Existiert noch `plugins/CustomHelp/config.yml` und noch keine `plugins/EasyHelp/config.yml`, wird sie beim ersten Start übernommen.
 
-## Befehle
+## Build
 
-| Befehl | Aliase | Beschreibung | Permission |
-|--------|--------|--------------|------------|
-| `/help` | `/hilfe`, `/h` | Zeigt die Hilfe an | `easysystems.help.use` |
-
-## Permissions
-
-| Permission | Standard | Beschreibung |
-|------------|----------|--------------|
-| `easysystems.help.*` | op | Gewährt alle EasyHelp-Berechtigungen |
-| `easysystems.help.use` | true | Erlaubt das Anzeigen der Hilfe |
-
-## Konfiguration
-
-`plugins/EasyHelp/config.yml`:
-
-```yaml
-# Präfix für Chat-Rückmeldungen (MiniMessage-Format)
-prefix: '<gold>EasyHelp</gold> <dark_gray>┃</dark_gray> '
-# Unterstützt MiniMessage. Alte &-Farbcodes funktionieren zeilenweise weiterhin.
-header: '<dark_gray><st>        </st></dark_gray> <gold>Server-Hilfe</gold> <dark_gray><st>        </st></dark_gray>'
-entries:
-  - '<dark_gray>»</dark_gray> <yellow>/spawn</yellow> <dark_gray>-</dark_gray> <gray>Teleportiere dich zum Spawn'
-  - '<dark_gray>»</dark_gray> <yellow>/home</yellow> <dark_gray>-</dark_gray> <gray>Teleportiere dich nach Hause'
-  - '<dark_gray>»</dark_gray> <yellow>/sethome</yellow> <dark_gray>-</dark_gray> <gray>Setze dein Zuhause'
-  - '<dark_gray>»</dark_gray> <yellow>/tpa \<Spieler></yellow> <dark_gray>-</dark_gray> <gray>Sende eine Teleport-Anfrage'
-  - '<dark_gray>»</dark_gray> <yellow>/msg \<Spieler> \<Text></yellow> <dark_gray>-</dark_gray> <gray>Sende eine private Nachricht'
-  - '<dark_gray>»</dark_gray> <yellow>/kit</yellow> <dark_gray>-</dark_gray> <gray>Zeige verfügbare Kits'
-  - '<dark_gray>»</dark_gray> <yellow>/warp \<Name></yellow> <dark_gray>-</dark_gray> <gray>Teleportiere dich zu einem Warp'
-  - '<dark_gray>»</dark_gray> <yellow>/vote</yellow> <dark_gray>-</dark_gray> <gray>Vote für den Server und erhalte Belohnungen'
-footer: '<dark_gray><st>                              </st></dark_gray>'
-```
-
-- `prefix`: Präfix für Fehlermeldungen im Chat.
-- `header`: Kopfzeile der Hilfe (leer = keine).
-- `entries`: Liste der Hilfezeilen, je ein Eintrag pro Zeile. Ist die Liste leer, erscheint eine Fehlermeldung.
-- `footer`: Fußzeile der Hilfe (leer = keine).
-
-Alle Texte nutzen das [MiniMessage-Format](https://docs.advntr.dev/minimessage/format.html). Zeilen mit alten `&`-Codes (z. B. `&a`) werden weiterhin im Legacy-Format gelesen. Ein `<` im Text muss als `\<` geschrieben werden.
-
-## Bauen
+Voraussetzung: JDK 25 und Maven.
 
 ```bash
-JAVA_HOME=/pfad/zu/jdk-25 mvn clean package
+JAVA_HOME=<JDK 25> mvn clean package
 ```
 
 Das Ergebnis liegt in `target/EasyHelp-1.0.jar`.
+
+---
+
+Teil von **EasySystems** (Ivcx). Weitere Plugins: EasyBans, EasyDeathCount, EasyLogs, EasyMaintenance, EasyStats, EasyTeams, EasyTweaks, EasyVanish.
