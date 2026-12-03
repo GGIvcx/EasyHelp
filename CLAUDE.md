@@ -27,6 +27,12 @@ Default system java is 21 and cannot compile against paper-api 26.3, so always s
 - plugin.yml: 2-space indent, order name, version (`'${project.version}'`), main, api-version '26.3', author, description, prefix, commands, permissions.
 - Part of the EasySystems suite (siblings: EasyBans, EasyTeams, EasyHelp, EasyDeathCount, EasyTweaks, EasyVanish) – keep all plugins consistent.
 
+## Dokumentation aktuell halten
+
+Bei jeder Änderung an diesem Plugin (Befehle, Permissions, Config-Keys, Features, Abhängigkeiten, Beschreibung) im selben Commit auch anpassen:
+- die `README.md` dieses Plugins
+- die Übersichts-README im EasySystems-Repo (`../README.md`, GitHub: GGIvcx/EasySystems): Plugin-Tabelle, Konventionen, Build-Schleife, soweit betroffen. Das Übersichts-Repo wird separat committet und gepusht.
+
 ## Design language
 
 Identisch in allen EasySystems-Plugins – bei Änderungen überall anpassen.
