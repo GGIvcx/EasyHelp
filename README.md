@@ -1,35 +1,35 @@
 # EasyHelp
 
-> Frei konfigurierbare Hilfe-Seite für `/help`.
+> Freely configurable help page for `/help`.
 
 ![Paper](https://img.shields.io/badge/Paper-26.3-blue) ![Java](https://img.shields.io/badge/Java-25-orange)
 
-Ersetzt den eingebauten `/help`-Befehl durch eine eigene Hilfe, deren Kopfzeile, Einträge und Fußzeile vollständig in der Config gestaltet werden.
+Replaces the built-in `/help` command with its own help page, whose header, entries and footer are fully designed in the config.
 
 ## Features
 
-- Eigene `/help`-Seite mit Kopfzeile, Einträgen und Fußzeile (MiniMessage)
-- Alte `&`-Farbcodes in bestehenden Configs funktionieren zeilenweise weiter
-- Setzt die Standard-Berechtigungen für `plugins`, `version` und `help` der Server-Software auf OP-only
-- Standard-Config mit Einträgen zu EasyTeams (`/team`, `/tc`) und ImageFrame
-- Übernimmt die Config automatisch aus dem alten Ordner `plugins/CustomHelp`
+- Custom `/help` page with header, entries and footer (MiniMessage)
+- Old `&` color codes in existing configs keep working line by line
+- Sets the default permissions for `plugins`, `version` and `help` of the server software to OP-only
+- Default config with entries for EasyTeams (`/team`, `/tc`) and ImageFrame
+- Automatically takes over the config from the old `plugins/CustomHelp` folder
 
-## Befehle
+## Commands
 
-| Befehl | Beschreibung | Permission |
+| Command | Description | Permission |
 |--------|--------------|------------|
-| `/help` (Alias `/h`) | Zeigt die Hilfe an | `easysystems.help.use` |
+| `/help` (alias `/h`) | Shows the help | `easysystems.help.use` |
 
-## Berechtigungen
+## Permissions
 
-| Permission | Standard | Beschreibung |
+| Permission | Default | Description |
 |------------|----------|--------------|
-| `easysystems.help.*` | op | Alle EasyHelp-Berechtigungen |
-| `easysystems.help.use` | true | Hilfe anzeigen |
+| `easysystems.help.*` | op | All EasyHelp permissions |
+| `easysystems.help.use` | true | Show the help |
 
-## Konfiguration
+## Configuration
 
-`plugins/EasyHelp/config.yml` (gekürzt, die Standard-Config enthält mehr Einträge):
+`plugins/EasyHelp/config.yml` (abridged, the default config contains more entries):
 
 ```yaml
 prefix: '<gold>EasyHelp</gold> <dark_gray>┃</dark_gray> '
@@ -41,32 +41,32 @@ entries:
 footer: '<dark_gray><st>                              </st></dark_gray>'
 ```
 
-| Key | Beschreibung |
+| Key | Description |
 |-----|--------------|
-| `prefix` | Präfix für Fehlermeldungen im Chat |
-| `header` | Kopfzeile (leer = keine) |
-| `entries` | Hilfezeilen, ein Listeneintrag pro Zeile. Ist die Liste leer, erscheint eine Fehlermeldung. |
-| `footer` | Fußzeile (leer = keine) |
+| `prefix` | Prefix for error messages in chat |
+| `header` | Header line (empty = none) |
+| `entries` | Help lines, one list entry per line. If the list is empty, an error message appears. |
+| `footer` | Footer line (empty = none) |
 
-Alle Texte nutzen das [MiniMessage-Format](https://docs.advntr.dev/minimessage/format.html). Zeilen mit alten `&`-Codes (z. B. `&a`) werden weiterhin im Legacy-Format gelesen. Ein `<` im Text muss als `\<` geschrieben werden.
+All texts use the [MiniMessage format](https://docs.advntr.dev/minimessage/format.html). Lines with old `&` codes (e.g. `&a`) are still read in the legacy format. A `<` in the text must be written as `\<`.
 
 ## Installation
 
-1. `EasyHelp-1.0.jar` in den Ordner `plugins/` legen.
-2. Server neu starten.
+1. Put `EasyHelp-1.0.jar` into the `plugins/` folder.
+2. Restart the server.
 
-Keine weiteren Plugins nötig (LuckPerms o. Ä. nur zur Rechtevergabe empfohlen). Existiert noch `plugins/CustomHelp/config.yml` und noch keine `plugins/EasyHelp/config.yml`, wird sie beim ersten Start übernommen.
+No other plugins required (LuckPerms or similar only recommended for assigning permissions). If `plugins/CustomHelp/config.yml` still exists and no `plugins/EasyHelp/config.yml` yet, it is taken over on the first start.
 
 ## Build
 
-Voraussetzung: JDK 25 und Maven.
+Requirements: JDK 25 and Maven.
 
 ```bash
 JAVA_HOME=<JDK 25> mvn clean package
 ```
 
-Das Ergebnis liegt in `target/EasyHelp-1.0.jar`.
+The result is in `target/EasyHelp-1.0.jar`.
 
 ---
 
-Teil von **EasySystems** (Ivcx). Weitere Plugins: EasyBans, EasyDeathCount, EasyLogs, EasyMaintenance, EasyStats, EasyTeams, EasyTweaks, EasyVanish.
+Part of **EasySystems** (Ivcx). Other plugins: EasyBans, EasyDeathCount, EasyLogs, EasyMaintenance, EasyStats, EasyTeams, EasyTweaks, EasyVanish.
