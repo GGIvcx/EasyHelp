@@ -3,21 +3,21 @@ version: '${project.version}'
 main: de.ivcx.easyhelp.CustomHelp
 api-version: '26.3'
 author: Ivcx
-description: Zeigt eine frei konfigurierbare Hilfe-Seite an.
+description: Shows a freely configurable help page.
 prefix: EasyHelp
 
 commands:
   help:
-    description: Zeigt die Hilfe an.
+    description: Shows the help page.
     usage: /<command>
-    aliases: [hilfe, h]
+    aliases: [h]
 
 permissions:
   easysystems.help.use:
-    description: Erlaubt das Anzeigen der Hilfe.
+    description: Allows viewing the help page.
     default: true
   easysystems.help.*:
-    description: Gewährt alle EasyHelp-Berechtigungen.
+    description: Grants all EasyHelp permissions.
     default: op
     children:
       easysystems.help.use: true

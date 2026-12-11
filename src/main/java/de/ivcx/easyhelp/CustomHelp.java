@@ -32,17 +32,16 @@ public class CustomHelp extends JavaPlugin implements CommandExecutor, Listener 
         migrateOldConfig();
         saveDefaultConfig();
 
-        getCommand("help").setExecutor(this); // only serves aliases hilfe/h: plugin.yml cannot take over "help"
+        getCommand("help").setExecutor(this); // only serves alias h: plugin.yml cannot take over "help"
         // Bukkit's built-in help is not overridable via plugin.yml, so register /help through Paper's command API
         getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS, event ->
-            event.registrar().register("help", "Zeigt die Hilfe an.",
+            event.registrar().register("help", "Shows the help page.",
                 (stack, args) -> sendHelpMessage(stack.getSender())));
 
         getServer().getPluginManager().registerEvents(this, this);
-        getLogger().info("EasyHelp wurde aktiviert.");
+        getLogger().info("EasyHelp enabled.");
     }
 
-    /** Übernimmt die Config aus dem alten Ordner plugins/CustomHelp, falls vorhanden. */
     private void migrateOldConfig() {
         File old = new File(getDataFolder().getParentFile(), "CustomHelp/config.yml");
         File now = new File(getDataFolder(), "config.yml");
@@ -50,9 +49,9 @@ public class CustomHelp extends JavaPlugin implements CommandExecutor, Listener 
         try {
             getDataFolder().mkdirs();
             Files.copy(old.toPath(), now.toPath());
-            getLogger().info("Alte Konfiguration aus plugins/CustomHelp wurde übernommen.");
+            getLogger().info("Migrated old config from plugins/CustomHelp.");
         } catch (IOException e) {
-            getLogger().warning("Alte Konfiguration konnte nicht übernommen werden: " + e.getMessage());
+            getLogger().warning("Could not migrate old config: " + e.getMessage());
         }
     }
 
@@ -71,7 +70,7 @@ public class CustomHelp extends JavaPlugin implements CommandExecutor, Listener 
 
     @Override
     public void onDisable() {
-        getLogger().info("EasyHelp wurde deaktiviert.");
+        getLogger().info("EasyHelp disabled.");
     }
 
     @Override
@@ -80,7 +79,7 @@ public class CustomHelp extends JavaPlugin implements CommandExecutor, Listener 
         return true;
     }
 
-    // Einzige erlaubte Legacy-Nutzung: bestehende Server-Configs mit &-Codes bleiben lesbar.
+    // Only allowed legacy usage: existing server configs with &-codes stay readable.
     private Component parse(String line) {
         return LEGACY.matcher(line).find()
             ? LegacyComponentSerializer.legacyAmpersand().deserialize(line)
@@ -95,7 +94,7 @@ public class CustomHelp extends JavaPlugin implements CommandExecutor, Listener 
 
     private void sendHelpMessage(CommandSender sender) {
         if (!sender.hasPermission("easysystems.help.use")) {
-            error(sender, "Dafür hast du keine Berechtigung.");
+            error(sender, "You don't have permission to do that.");
             return;
         }
         String header = getConfig().getString("header", "");
@@ -103,7 +102,7 @@ public class CustomHelp extends JavaPlugin implements CommandExecutor, Listener 
 
         List<String> entries = getConfig().getStringList("entries");
         if (entries.isEmpty()) {
-            error(sender, "Es sind keine Hilfe-Einträge konfiguriert.");
+            error(sender, "No help entries are configured.");
         } else {
             entries.forEach(e -> sender.sendMessage(parse(e)));
         }

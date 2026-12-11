@@ -18,7 +18,7 @@ Ersetzt den eingebauten `/help`-Befehl durch eine eigene Hilfe, deren Kopfzeile,
 
 | Befehl | Beschreibung | Permission |
 |--------|--------------|------------|
-| `/help` (Aliase `/hilfe`, `/h`) | Zeigt die Hilfe an | `easysystems.help.use` |
+| `/help` (Alias `/h`) | Zeigt die Hilfe an | `easysystems.help.use` |
 
 ## Berechtigungen
 
@@ -33,11 +33,11 @@ Ersetzt den eingebauten `/help`-Befehl durch eine eigene Hilfe, deren Kopfzeile,
 
 ```yaml
 prefix: '<gold>EasyHelp</gold> <dark_gray>┃</dark_gray> '
-header: '<dark_gray><st>        </st></dark_gray> <gold>Server-Hilfe</gold> <dark_gray><st>        </st></dark_gray>'
+header: '<dark_gray><st>        </st></dark_gray> <gold>Server Help</gold> <dark_gray><st>        </st></dark_gray>'
 entries:
   - '<gold>Teams</gold>'
-  - '<dark_gray>»</dark_gray> <yellow>/team</yellow> <dark_gray>(</dark_gray><yellow>/status</yellow><dark_gray>)</dark_gray> <dark_gray>-</dark_gray> <gray>Öffne das Team-Menü (alles Weitere läuft per Klick)'
-  - '<dark_gray>»</dark_gray> <yellow>/tc</yellow> <dark_gray>[</dark_gray><yellow>Nachricht</yellow><dark_gray>]</dark_gray> <dark_gray>-</dark_gray> <gray>Team-Chat'
+  - '<dark_gray>»</dark_gray> <yellow>/team</yellow> <dark_gray>(</dark_gray><yellow>/status</yellow><dark_gray>)</dark_gray> <dark_gray>-</dark_gray> <gray>Open the team menu (everything else works by clicking)'
+  - '<dark_gray>»</dark_gray> <yellow>/tc</yellow> <dark_gray>[</dark_gray><yellow>message</yellow><dark_gray>]</dark_gray> <dark_gray>-</dark_gray> <gray>Team chat: message only your team; without a message you toggle team chat mode'
 footer: '<dark_gray><st>                              </st></dark_gray>'
 ```
 
